@@ -5,8 +5,13 @@ import { useRouter } from 'next/navigation'
 import CommissionForm from '@/components/CommissionForm'
 import { ArrowLeft } from 'lucide-react'
 
+type User = {
+  role?: string
+  [key: string]: unknown
+}
+
 export default function CreateCommissionPage() {
-  const [user, setUser] = useState(null)
+  const [user, setUser] = useState<User | null>(null)
   const router = useRouter()
 
   useEffect(() => {
