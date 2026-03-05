@@ -1,6 +1,8 @@
 import axios from 'axios'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || ''
+// Use env in Vercel; fallback to production backend when env not set (e.g. on fronthend-comeeti)
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || 'https://backend-comeeti.vercel.app/api'
 
 const api = axios.create({
   baseURL: API_URL,
